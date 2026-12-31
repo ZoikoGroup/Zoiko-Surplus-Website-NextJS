@@ -7,7 +7,7 @@ export const siteConfig = {
 export type NavItem = {
   label: string;
   href: string;
-  // Items with a chevron in the design open a menu; the menu contents aren't designed yet.
+  // Items with a chevron in the design.
   menu?: boolean;
 };
 
@@ -16,7 +16,7 @@ export const navItems: NavItem[] = [
   { label: "Solutions", href: "#", menu: true },
   { label: "How It Works", href: "/how-the-platform-works" },
   { label: "Categories", href: "#", menu: true },
-  { label: "Trust & Safety", href: "/trust-and-safety" },
+  { label: "Trust & Safety", href: "/trust-and-safety", menu: true },
   { label: "Resources", href: "#", menu: true },
   { label: "Company", href: "#", menu: true },
 ];
@@ -28,164 +28,579 @@ export const utilityLinks = [
   { label: "Accessibility", href: "#" },
 ];
 
-export type CategoryBadge = "pilot" | "safety" | "overview";
-
-export type CategoryMenuItem = {
-  // "\n" marks a line break the mobile design takes in the title.
-  title: string;
-  badge: CategoryBadge;
-  badgeLabel: string;
-  description: string;
-  // Defaults to "#" until the category page exists.
-  href?: string;
-};
-
 export const categoryMenu = {
-  overviewLink: { label: "Category taxonomy overview", href: "#" },
-  items: [
-    {
-      title: "Apparel & Footwear",
-      badge: "pilot",
-      badgeLabel: "Pilot",
-      description: "Potential first controlled seller-private B2B category; market availability gated.",
-      href: "/categories-apparel-footwear",
+  hero: {
+    icon: "/images/header/categories/categories-hero-icon.svg",
+    title: "Categories",
+    descriptionLines: [
+      "Eligible surplus",
+      "across industries,",
+      "organized by a",
+      "single taxonomy.",
+    ],
+    link: {
+      label: "All categories",
+      href: "/category-eligibility",
     },
-    {
-      title: "Food & Grocery",
-      badge: "safety",
-      badgeLabel: "Safety-gated",
-      description: "Distinct safety, shelf-life and legal activation controls apply.",
-    },
-    {
-      title: "Consumer\nElectronics",
-      badge: "overview",
-      badgeLabel: "Overview",
-      description: "Condition, device status and category-specific requirements.",
-      href: "/categories-consumer-electronics",
-    },
-    {
-      title: "Home & Lifestyle",
-      badge: "overview",
-      badgeLabel: "Overview",
-      description: "Goods and condition-based qualification.",
-      href:"/home-lifestyle"
-    },
-    {
-      title: "Industrial &\nBusiness Goods",
-      badge: "overview",
-      badgeLabel: "Overview",
-      description: "Commercial excess and category-specific restrictions.",
-      href:"/industries-served"
-    },
-  ] satisfies CategoryMenuItem[],
-  all: {
-    title: "All Category Overviews",
-    description: "Full public taxonomy with approved filters.",
-    href: "#",
   },
-  note: "A category overview is not a trading permission. Food, perishables and other regulated categories require independent safety authorization and market activation.",
-};
-
-export const companyMenu = {
-  overviewLink: { label: "Corporate information", href: "/company-corporate-information" },
-  sectionLabel: "About",
-  links: [
-    { title: "About Zoiko Surplus", description: "Mission, operating role and global design.", href: "/about" },
-    { title: "Our Approach", description: "Governed marketplace doctrine and differentiators.", href: "/our-approach" },
-    { title: "Industries Served", description: "Current and prospective sectors, clearly differentiated.", href: "/industries-served" },
-    { title: "Contact", description: "General contact with privacy-safe inquiry handling.", href: "/contact" },
-  ],
-  card: {
-    title: "Zoiko Supply Group Inc.",
-    description: "Zoiko Surplus operates within Zoiko Supply Group Inc., a Zoiko Group company.",
-    link: { label: "Corporate Information", href: "/company-corporate-information" },
-  },
-};
-
-export const resourcesMenu = {
-  overviewLink: { label: "Knowledge Center overview", href: "/knowledge-center" },
   groups: [
     {
-      label: "Guides",
+      titleLines: ["Consumer & retail"],
+      icon: "/images/header/categories/consumer-retail-icon.svg",
+      descriptionLines: ["Everyday goods with clear", "condition definitions."],
       links: [
-        { title: "Knowledge Center", description: "Educational hub with named authors and review dates.", href: "/knowledge-center" },
-        { title: "Surplus Recovery Guide", description: "Recovery routes and realistic decision variables.", href: "/recovery-guide" },
+        {
+          titleLines: ["Electronics &", "Technology"],
+          icon: "/images/header/categories/electronics-technology-icon.svg",
+          href: "/categories-consumer-electronics",
+        },
+        {
+          titleLines: ["Apparel & Footwear"],
+          icon: "/images/header/categories/apparel-footwear-icon.svg",
+          href: "/categories-apparel-footwear",
+        },
+        {
+          titleLines: ["Home & Furniture"],
+          icon: "/images/header/categories/home-furniture-icon.svg",
+          href: "/home-lifestyle",
+        },
+        {
+          titleLines: ["Consumer Goods &", "General Merchandise"],
+          icon: "/images/header/categories/consumer-goods-icon.svg",
+          href: "/category-eligibility",
+        },
       ],
     },
     {
-      label: "Readiness",
+      titleLines: ["Industrial & built", "environment"],
+      icon: "/images/header/categories/industrial-built-icon.svg",
+      descriptionLines: ["Equipment and materials, with specs and location."],
       links: [
-        { title: "Seller Readiness Checklist", description: "Nonbinding onboarding prep — not KYB approval.", href: "/seller-readiness-guide" },
-        { title: "Buyer Qualification Guide", description: "Verification vs market entitlement, explained.", href: "/buyer-qualification" },
+        {
+          titleLines: ["Industrial Machinery", "& Equipment"],
+          icon: "/images/header/categories/industrial-machinery-icon.svg",
+          href: "/industries-served",
+        },
+        {
+          titleLines: ["Construction &", "Materials"],
+          icon: "/images/header/categories/construction-materials-icon.svg",
+          href: "/industries-served",
+        },
+        {
+          titleLines: ["Energy &", "Infrastructure"],
+          icon: "/images/header/categories/energy-infrastructure-icon.svg",
+          href: "/industries-served",
+        },
+        {
+          titleLines: ["Agriculture &", "Equipment"],
+          icon: "/images/header/categories/agriculture-equipment-icon.svg",
+          href: "/industries-served",
+        },
+      ],
+    },
+    {
+      titleLines: ["Mobility &", "regulated"],
+      icon: "/images/header/categories/mobility-regulated-icon.svg",
+      descriptionLines: ["Goods that need title,", "regulatory checks."],
+      links: [
+        {
+          titleLines: ["Automotive &", "Transportation"],
+          icon: "/images/header/categories/automotive-transportation-icon.svg",
+          href: "/industries-served",
+        },
+        {
+          titleLines: ["Healthcare & Life", "Sciences"],
+          icon: "/images/header/categories/healthcare-life-sciences-icon.svg",
+          href: "/product-safety",
+        },
+      ],
+    },
+    {
+      titleLines: ["Perishables &", "other"],
+      icon: "/images/header/categories/perishables-other-icon.svg",
+      descriptionLines: ["Expiry and lot traceability", "where they apply."],
+      links: [
+        {
+          titleLines: ["Food & Beverage"],
+          icon: "/images/header/categories/food-beverage-icon.svg",
+          href: "/product-safety",
+        },
+        {
+          titleLines: ["Other Eligible", "Surplus"],
+          icon: "/images/header/categories/other-eligible-surplus-icon.svg",
+          href: "/category-eligibility",
+        },
       ],
     },
   ],
-  card: {
-    badge: "Help",
-    // The two designs break these lines differently, so each viewport has its own set of lines.
-    titleDesktop: ["Questions about access or the model?"],
-    titleMobile: ["Questions about access or", "the model?"],
-    descriptionDesktop: ["Candid answers on operating model, logistics", "and access — plus a real contact path."],
-    descriptionMobile: ["Candid answers on operating model,", "logistics and access — plus a real", "contact path."],
+  promo: {
+    image: "/images/header/categories/categories-promo-banner.webp",
+    alt: "Warehouse storage racks filled with surplus boxes and crates",
+    ctaLabel: "Search Inventory",
+    ctaHref: "/for-verified-buyers",
+  },
+  footer: {
+    note: "Category availability varies by country and region.",
     links: [
-      { label: "Frequently Asked Questions", href: "/frequently-asked-questions" },
-      { label: "Contact Support", href: "/contact" },
+      { label: "Explore All Categories", href: "/category-eligibility" },
+      { label: "Search Eligible Inventory", href: "/for-verified-buyers" },
     ],
   },
-};
+} as const;
 
-export const solutionsMenu = {
+export const companyMenu = {
+  hero: {
+    icon: "/images/header/company/company-hero-icon.svg",
+    title: "Company",
+    descriptionLines: [
+      "Who we are, how",
+      "we operate and",
+      "how to reach us.",
+    ],
+    link: {
+      label: "About us",
+      href: "/about",
+    },
+  },
   groups: [
     {
-      title: "Surplus Enterprise",
-      href: "/enterprise-overview",
-      description: "Qualification, governed seller disposition and evidence.",
+      title: "About",
+      icon: "/images/header/company/about-icon.svg",
+      descriptionLines: ["What we do and the thinking behind", "it."],
       links: [
-        { title: "Inventory Qualification", description: "Condition, provenance and category requirements.", href: "#" },
-        { title: "Disposition Planning", description: "Seller-led, policy-gated commercial routes.", href: "#" },
-        { title: "Recovery & Evidence", description: "Traceability and outcome documentation.", href: "/recovery-guide" },
+        {
+          title: "About Zoiko Surplus",
+          icon: "/images/header/company/about-zoiko-surplus-icon.svg",
+          href: "/about",
+        },
+        {
+          title: "Mission & Vision",
+          icon: "/images/header/company/mission-vision-icon.svg",
+          href: "/our-approach",
+        },
+        {
+          title: "Our Operating Model",
+          icon: "/images/header/company/operating-model-icon.svg",
+          href: "/how-the-model-works",
+        },
+        {
+          title: "Sustainability Approach",
+          icon: "/images/header/company/sustainability-approach-icon.svg",
+          href: "/our-approach",
+        },
       ],
     },
     {
-      title: "Surplus Exchange",
-      href: "/solution-surplus-exchange",
-      description: "Verified participation in seller-controlled markets.",
+      title: "Corporate",
+      icon: "/images/header/company/corporate-icon.svg",
+      descriptionLines: ["Group relationship, governance", "and company details."],
       links: [
-        { title: "Private Marketplaces", description: "Confidential buyer audiences and entitlements.", href: "/solution-private-marketplaces" },
-        { title: "Offers & Transactions", description: "Governed offers / orders where enabled.", href: "/solution-offers-and-transactions" },
+        {
+          title: "Zoiko Supply Group",
+          icon: "/images/header/company/zoiko-supply-group-icon.svg",
+          href: "/company-corporate-information",
+        },
+        {
+          title: "Corporate Information",
+          icon: "/images/header/company/corporate-information-icon.svg",
+          href: "/company-corporate-information",
+        },
+        {
+          title: "Global Presence",
+          icon: "/images/header/company/global-presence-icon.svg",
+          href: "/where-we-operate",
+        },
+        {
+          title: "Governance",
+          icon: "/images/header/company/governance-icon.svg",
+          href: "/legal-center",
+        },
       ],
     },
     {
-      title: "Surplus Network",
-      href: "/solution-surplus-network",
-      description: "Coordination of permitted third-party pathways.",
+      title: "Engage",
+      icon: "/images/header/company/engage-icon.svg",
+      descriptionLines: ["Work with us, join us or get in", "touch."],
       links: [
-        { title: "Permitted Pathways", description: "Lawful collection, logistics, redistribution and donation.", href: "/permitted-pathways" },
-        { title: "How the model works", description: "Seven governed stages, end to end.", href: "/how-the-model-works" },
+        {
+          title: "Partners & Alliances",
+          icon: "/images/header/company/partners-alliances-icon.svg",
+          href: "/for-partners",
+        },
+        {
+          title: "Careers",
+          icon: "/images/header/company/careers-icon.svg",
+          href: "/company-corporate-information",
+        },
+        {
+          title: "Newsroom",
+          icon: "/images/header/company/newsroom-icon.svg",
+          href: "/knowledge-center",
+        },
+        {
+          title: "Contact Us",
+          icon: "/images/header/company/contact-us-icon.svg",
+          href: "/contact",
+        },
       ],
     },
   ],
-  featured: {
-    title: "New to governed surplus?",
-    // The two designs break this copy differently.
-    descriptionDesktop: ["See how a lot moves from", "qualification to a resolved,", "documented outcome across", "seven stages."],
-    descriptionMobile: ["See how a lot moves from", "qualification to a resolved,", "documented outcome across seven", "stages."],
-    link: { label: "Explore How It Works", href: "/how-the-platform-works" },
+  promo: {
+    image: "/images/header/company/company-promo-banner.webp",
+    alt: "Logistics operator moving palletized surplus stock in warehouse",
+    ctaLabel: "Our Operating Model",
+    ctaHref: "/how-the-model-works",
   },
-  bottomLinks: [
+} as const;
+
+export const trustSafetyMenu = {
+  hero: {
+    icon: "/images/header/trust-safety/trust-safety-hero-icon.svg",
+    titleLines: ["Trust &", "Safety"],
+    descriptionLines: [
+      "How participation,",
+      "seller controls and",
+      "evidence work on",
+      "the platform.",
+    ],
+    link: {
+      label: "Overview",
+      href: "/trust-and-safety",
+    },
+  },
+  groups: [
     {
-      key: "partner",
-      title: "Partner Participation",
-      descriptionDesktop: ["Partner role, requirements and inquiry."],
-      descriptionMobile: ["Partner role, requirements and", "inquiry."],
-      href: "/partner-participation",
+      titleLines: ["Participation"],
+      icon: "/images/header/trust-safety/participation-icon.svg",
+      descriptionLines: ["Who can take part, and how", "access is decided."],
+      links: [
+        {
+          titleLines: ["Identity & Business", "Verification"],
+          icon: "/images/header/trust-safety/identity-verification-icon.svg",
+          href: "/business-verification",
+        },
+        {
+          titleLines: ["Buyer Eligibility"],
+          icon: "/images/header/trust-safety/buyer-eligibility-icon.svg",
+          href: "/buyer-qualification",
+        },
+        {
+          titleLines: ["Partner Qualification"],
+          icon: "/images/header/trust-safety/partner-qualification-icon.svg",
+          href: "/partner-participation",
+        },
+      ],
     },
     {
-      key: "buyer",
-      title: "Become a Verified Buyer",
-      descriptionDesktop: ["Application route only — not a retail shopping link."],
-      descriptionMobile: ["Application route only — not a", "retail shopping link."],
-      href: "/become-a-verified-buyer",
+      titleLines: ["Seller governance"],
+      icon: "/images/header/trust-safety/seller-governance-icon.svg",
+      descriptionLines: ["What sellers authorize and", "what is not allowed."],
+      links: [
+        {
+          titleLines: ["Seller-Controlled", "Visibility"],
+          icon: "/images/header/trust-safety/seller-visibility-icon.svg",
+          href: "/solution-private-marketplaces",
+        },
+        {
+          titleLines: ["Disposition Policies"],
+          icon: "/images/header/trust-safety/disposition-policies-icon.svg",
+          href: "/brand-protection",
+        },
+        {
+          titleLines: ["Product Restrictions"],
+          icon: "/images/header/trust-safety/product-restrictions-icon.svg",
+          href: "/product-safety",
+        },
+      ],
+    },
+    {
+      titleLines: ["Transactions &", "evidence"],
+      icon: "/images/header/trust-safety/transactions-evidence-icon.svg",
+      descriptionLines: ["The controls and records", "behind a transaction."],
+      links: [
+        {
+          titleLines: ["Transaction", "Protection"],
+          icon: "/images/header/trust-safety/transaction-protection-icon.svg",
+          href: "/solution-offers-and-transactions",
+        },
+        {
+          titleLines: ["Chain of Custody &", "Evidence"],
+          icon: "/images/header/trust-safety/chain-of-custody-icon.svg",
+          href: "/recovery-guide",
+        },
+        {
+          titleLines: ["Disputes &", "Resolution"],
+          icon: "/images/header/trust-safety/disputes-resolution-icon.svg",
+          href: "/report-an-issue",
+        },
+      ],
+    },
+    {
+      titleLines: ["Platform security"],
+      icon: "/images/header/trust-safety/platform-security-icon.svg",
+      descriptionLines: ["How data is handled and", "which rules apply."],
+      links: [
+        {
+          titleLines: ["Privacy & Data", "Protection"],
+          icon: "/images/header/trust-safety/privacy-data-icon.svg",
+          href: "/privacy-notice",
+        },
+        {
+          titleLines: ["Security Practices"],
+          icon: "/images/header/trust-safety/security-practices-icon.svg",
+          href: "/trust-and-safety",
+        },
+        {
+          titleLines: ["Compliance", "Overview"],
+          icon: "/images/header/trust-safety/compliance-overview-icon.svg",
+          href: "/legal-center",
+        },
+      ],
     },
   ],
+  promo: {
+    image: "/images/header/trust-safety/trust-safety-promo-banner.webp",
+    alt: "Warehouse operations specialist overseeing surplus inventory compliance",
+    ctaLabel: "See How",
+    ctaHref: "/trust-and-safety",
+  },
+} as const;
+
+export const resourcesMenu = {
+  hero: {
+    icon: "/images/header/resources/resources-hero-icon.svg",
+    title: "Resources",
+    descriptionLines: [
+      "Guides and help",
+      "for every side of a",
+      "surplus",
+      "transaction.",
+    ],
+    link: {
+      label: "All guides",
+      href: "/knowledge-center",
+    },
+  },
+  groups: [
+    {
+      title: "Start here",
+      icon: "/images/header/resources/start-here-icon.svg",
+      descriptionLines: ["The basics of the platform and its terms."],
+      links: [
+        {
+          titleLines: ["Resource Center"],
+          icon: "/images/header/resources/resource-center-icon.svg",
+          href: "/knowledge-center",
+        },
+        {
+          titleLines: ["How It Works"],
+          icon: "/images/header/resources/how-it-works-icon.svg",
+          href: "/how-the-platform-works",
+        },
+        {
+          titleLines: ["Frequently Asked", "Questions"],
+          icon: "/images/header/resources/faq-icon.svg",
+          href: "/frequently-asked-questions",
+        },
+        {
+          titleLines: ["Platform Glossary"],
+          icon: "/images/header/resources/platform-glossary-icon.svg",
+          href: "/access-explained",
+        },
+      ],
+    },
+    {
+      title: "For sellers",
+      icon: "/images/header/resources/for-sellers-icon.svg",
+      descriptionLines: ["Prepare, qualify and place", "excess inventory."],
+      links: [
+        {
+          titleLines: ["Seller Guide"],
+          icon: "/images/header/resources/seller-guide-icon.svg",
+          href: "/seller-overview",
+        },
+        {
+          titleLines: ["Inventory", "Preparation"],
+          icon: "/images/header/resources/inventory-preparation-icon.svg",
+          href: "/seller-readiness-guide",
+        },
+        {
+          titleLines: ["Disposition", "Playbooks"],
+          icon: "/images/header/resources/disposition-playbooks-icon.svg",
+          href: "/recovery-guide",
+        },
+        {
+          titleLines: ["Enterprise", "Onboarding"],
+          icon: "/images/header/resources/enterprise-onboarding-icon.svg",
+          href: "/for-enterprise-sellers",
+        },
+      ],
+    },
+    {
+      title: "For buyers",
+      icon: "/images/header/resources/for-buyers-icon.svg",
+      descriptionLines: ["Get verified and understand", "what you buy."],
+      links: [
+        {
+          titleLines: ["Buyer Guide"],
+          icon: "/images/header/resources/buyer-guide-icon.svg",
+          href: "/buyer-qualification",
+        },
+        {
+          titleLines: ["Verification Guide"],
+          icon: "/images/header/resources/verification-guide-icon.svg",
+          href: "/business-verification",
+        },
+        {
+          titleLines: ["Inventory Condition", "Standards"],
+          icon: "/images/header/resources/inventory-condition-icon.svg",
+          href: "/category-eligibility",
+        },
+        {
+          titleLines: ["Collection &", "Logistics"],
+          icon: "/images/header/resources/collection-logistics-icon.svg",
+          href: "/logistics-coordination",
+        },
+      ],
+    },
+    {
+      title: "Help & insight",
+      icon: "/images/header/resources/help-insight-icon.svg",
+      descriptionLines: ["Support, market reading and", "updates."],
+      links: [
+        {
+          titleLines: ["Help Center"],
+          icon: "/images/header/resources/help-center-icon.svg",
+          href: "/help-center",
+        },
+        {
+          titleLines: ["Support Contact"],
+          icon: "/images/header/resources/support-contact-icon.svg",
+          href: "/contact",
+        },
+        {
+          titleLines: ["Industry Insights"],
+          icon: "/images/header/resources/industry-insights-icon.svg",
+          href: "/industries-served",
+        },
+        {
+          titleLines: ["News & Updates"],
+          icon: "/images/header/resources/news-updates-icon.svg",
+          href: "/knowledge-center",
+        },
+      ],
+    },
+  ],
+  promo: {
+    image: "/images/header/resources/resources-promo-banner.webp",
+    alt: "Apparel buyer inspecting surplus garments on racks",
+    ctaLabel: "Start Here",
+    ctaHref: "/how-it-works",
+  },
+} as const;
+
+export const solutionsMenu = {
+  hero: {
+    icon: "/images/header/solutions/solutions-hero-icon.svg",
+    title: "Solutions",
+    descriptionLines: [
+      "End-to-end surplus",
+      "inventory solutions",
+      "for sellers, buyers",
+      "and partners.",
+    ],
+    link: {
+      label: "All solutions",
+      href: "/enterprise-overview",
+    },
+  },
+  groups: [
+    {
+      title: "For Sellers",
+      icon: "/images/header/solutions/for-sellers-icon.svg",
+      descriptionLines: ["Recover value from excess inventory", "with control and compliance."],
+      links: [
+        {
+          titleLines: ["Surplus Enterprise"],
+          icon: "/images/header/solutions/surplus-enterprise-icon.svg",
+          href: "/enterprise-overview",
+        },
+        {
+          titleLines: ["Inventory Qualification"],
+          icon: "/images/header/solutions/inventory-qualification-icon.svg",
+          href: "/category-eligibility",
+        },
+        {
+          titleLines: ["Seller-Controlled Markets"],
+          icon: "/images/header/solutions/seller-controlled-markets-icon.svg",
+          href: "/solution-private-marketplaces",
+        },
+        {
+          titleLines: ["Disposition Governance"],
+          icon: "/images/header/solutions/disposition-governance-icon.svg",
+          href: "/brand-protection",
+        },
+      ],
+    },
+    {
+      title: "For Buyers",
+      icon: "/images/header/solutions/for-buyers-icon.svg",
+      descriptionLines: ["Access eligible surplus inventory", "across multiple industries."],
+      links: [
+        {
+          titleLines: ["Surplus Exchange"],
+          icon: "/images/header/solutions/surplus-exchange-icon.svg",
+          href: "/solution-surplus-exchange",
+        },
+        {
+          titleLines: ["Become a Verified", "Buyer"],
+          icon: "/images/header/solutions/verified-buyer-icon.svg",
+          href: "/become-a-verified-buyer",
+        },
+        {
+          titleLines: ["Private Market Access"],
+          icon: "/images/header/solutions/private-market-access-icon.svg",
+          href: "/buyer-access",
+        },
+        {
+          titleLines: ["Browse Eligible", "Inventory"],
+          icon: "/images/header/solutions/browse-inventory-icon.svg",
+          href: "/for-verified-buyers",
+        },
+      ],
+    },
+    {
+      title: "For Partners",
+      icon: "/images/header/solutions/for-partners-icon.svg",
+      descriptionLines: ["Expand recovery, logistics and", "redistribution opportunities."],
+      links: [
+        {
+          titleLines: ["Surplus Network"],
+          icon: "/images/header/solutions/surplus-network-icon.svg",
+          href: "/solution-surplus-network",
+        },
+        {
+          titleLines: ["Logistics & Collection"],
+          icon: "/images/header/solutions/logistics-collection-icon.svg",
+          href: "/logistics-coordination",
+        },
+        {
+          titleLines: ["Redistribution &", "Recovery"],
+          icon: "/images/header/solutions/redistribution-recovery-icon.svg",
+          href: "/recovery-guide",
+        },
+        {
+          titleLines: ["Apply as a Partner"],
+          icon: "/images/header/solutions/apply-partner-icon.svg",
+          href: "/join-partner-network",
+        },
+      ],
+    },
+  ],
+  promo: {
+    image: "/images/header/solutions/solutions-promo-banner.webp",
+    alt: "Warehouse inventory team reviewing surplus stock on shelves",
+    ctaLabel: "Explore the Platform",
+    ctaHref: "/how-the-platform-works",
+  },
 } as const;

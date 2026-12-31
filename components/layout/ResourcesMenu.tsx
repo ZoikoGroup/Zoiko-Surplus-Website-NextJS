@@ -1,10 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Fragment } from "react";
-import DropdownPanel from "./DropdownPanel";
 import { resourcesMenu } from "@/lib/site";
 
-const dropdownImg = "/images/header/dropdown";
+const ASSET_BASE = "/images/header/resources";
 
 function Lines({ lines }: { lines: readonly string[] }) {
   return (
@@ -20,107 +19,136 @@ function Lines({ lines }: { lines: readonly string[] }) {
 }
 
 export default function ResourcesMenu({ onNavigate }: { onNavigate: () => void }) {
-  const { overviewLink, groups, card } = resourcesMenu;
+  const { hero, groups, promo } = resourcesMenu;
 
   return (
-    <DropdownPanel
+    <div
       id="resources-menu"
-      label="Resources"
-      desktopTop="md:top-[109px]"
-      desktopOffset="lg:left-[calc(50%+72px)]"
-      padding="px-7 pt-8 pb-[19.23px] md:pb-7"
+      role="region"
+      aria-label="Resources"
+      className="absolute top-[77px] left-1/2 z-50 w-[min(1325.91px,calc(100vw-40px))] -translate-x-1/2 overflow-hidden rounded-b-[18px] bg-white font-[family-name:var(--font-figtree)] shadow-[0_28px_60px_0_rgba(2,30,58,0.26)]"
     >
-      <Link
-        href={overviewLink.href}
-        onClick={onNavigate}
-        className="flex w-full items-center gap-1.5 text-[12.8px] leading-[19.84px] font-semibold tracking-[0.256px] text-[#ad422f] md:gap-4 md:border-b md:border-[rgba(52,33,63,0.45)] md:pb-4 md:text-[15px] md:text-[#1e2126]"
-      >
-        {overviewLink.label}
-        <Image src={`${dropdownImg}/arrow-mobile.svg`} alt="" width={14} height={14} className="md:hidden" />
-        <Image src={`${dropdownImg}/arrow-desktop.svg`} alt="" width={14} height={14} className="hidden md:block" />
-      </Link>
+      <div className="flex flex-col gap-4 p-3 lg:flex-row lg:items-stretch lg:gap-[16px]">
+        {/* Left featured dark navy-teal card */}
+        <div className="relative flex shrink-0 flex-col gap-[5px] overflow-hidden rounded-[12px] bg-[linear-gradient(144deg,#021E3A_0%,#07455A_100%)] px-[16px] pt-[24px] pb-[78px] lg:w-[158px]">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-[266.02px] left-[-94.8px] h-[110px] w-[237px] rounded-[86.75px] bg-[#D49A35]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-[274.02px] left-[-28.44px] h-[110px] w-[237px] rounded-[86.75px] bg-[#138F86]"
+          />
 
-      <div className="flex flex-col gap-[22px] md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.05fr)] md:items-start">
-        {groups.map((group) => (
-          <div key={group.label} className="flex flex-col pt-px">
-            <p className="pb-[0.84px] text-[11.5px] leading-[17.86px] font-bold tracking-[1.152px] text-[#6e6876] uppercase">
-              {group.label}
-            </p>
-            <ul className="flex flex-col">
-              {group.links.map((link, i) => (
-                <li key={link.title}>
-                  <Link
-                    href={link.href}
-                    onClick={onNavigate}
-                    className={`flex min-h-11 flex-col gap-px rounded-[10px] px-3 pb-2.5 ${i === 0 ? "pt-[18px]" : "pt-2.5"}`}
-                  >
-                    <span className="text-[15.6px] leading-[24.18px] font-semibold text-[#34213f] md:text-[#1e2126]">
-                      {link.title}
-                    </span>
-                    <span className="text-[13.1px] leading-[18.37px] text-[#5a5560]">{link.description}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          <Image
+            src={hero.icon}
+            alt=""
+            width={38}
+            height={38}
+            className="relative z-10 size-[38px] shrink-0"
+          />
+
+          <div className="relative z-10 pt-[13.02px]">
+            <p className="text-[20px] leading-[1.2] font-bold text-white">{hero.title}</p>
           </div>
-        ))}
 
-        {/* Help card, mobile */}
-        <div className="relative h-[259.83px] rounded-[14px] border border-[#e8e1da] bg-[#fcfcff] md:hidden">
-          <span className="absolute top-5 left-5 flex items-center rounded-full bg-[rgba(173,66,47,0.1)] px-2.5 pt-1 pb-[5.36px] text-[11.2px] leading-[17.36px] font-bold tracking-[0.896px] text-[#ad422f] uppercase">
-            {card.badge}
-          </span>
-          <p className="absolute inset-x-5 top-[59.36px] text-[16.8px] leading-[19.32px] font-semibold tracking-[-0.17px] whitespace-nowrap text-[#34213f]">
-            <Lines lines={card.titleMobile} />
+          <p className="relative z-10 text-[14.5px] leading-[21.02px] font-normal text-white">
+            <Lines lines={hero.descriptionLines} />
           </p>
-          <p className="absolute inset-x-5 top-[109.14px] text-[13.4px] leading-[20.16px] whitespace-nowrap text-[#5a5560]">
-            <Lines lines={card.descriptionMobile} />
-          </p>
-          {card.links.map((link, i) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              onClick={onNavigate}
-              className={`absolute left-5 flex items-center gap-1.5 text-sm leading-[21.7px] font-semibold text-[#ad422f] ${
-                i === 0 ? "bottom-[53.69px]" : "bottom-5"
-              }`}
+
+          <Link
+            href={hero.link.href}
+            onClick={onNavigate}
+            className="group relative z-10 mt-0.5 inline-flex h-[33px] w-fit items-center gap-[5px] text-[14.5px] leading-[21px] font-semibold text-[#7FE6D7] transition-opacity hover:opacity-90"
+          >
+            <span>{hero.link.label}</span>
+            <Image
+              src={`${ASSET_BASE}/all-guides-arrow.svg`}
+              alt=""
+              width={16}
+              height={16}
+              className="size-4 transition-transform group-hover:translate-x-0.5"
+            />
+          </Link>
+        </div>
+
+        {/* Four guide columns */}
+        <div className="grid flex-1 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+          {groups.map((group, index) => (
+            <div
+              key={group.title}
+              className={`flex flex-col gap-[7.4px] pt-[14px] pb-[12px] ${
+                index > 0 ? "lg:border-l lg:border-[#DCE4EA] lg:pl-[16px]" : ""
+              } ${index < groups.length - 1 ? "lg:pr-[16px]" : ""}`}
             >
-              {link.label}
-              <Image src={`${dropdownImg}/company-arrow-mobile.svg`} alt="" width={15} height={15} />
-            </Link>
+              <div className="flex items-center gap-[10px]">
+                <span className="flex size-[40px] shrink-0 items-center justify-center rounded-[9px] bg-[#E2F6F2]">
+                  <Image src={group.icon} alt="" width={23} height={23} className="size-[23px]" />
+                </span>
+                <h3 className="text-[15.5px] leading-[19.38px] font-bold text-[#0B2340]">{group.title}</h3>
+              </div>
+
+              <p className="text-[13.5px] leading-[18.89px] font-normal text-[#4A5C70]">
+                <Lines lines={group.descriptionLines} />
+              </p>
+
+              <ul className="flex flex-col pt-[0.6px]">
+                {group.links.map((link, linkIdx) => (
+                  <li
+                    key={link.titleLines.join(" ")}
+                    className={linkIdx > 0 ? "border-t border-[#EDF1F4]" : undefined}
+                  >
+                    <Link
+                      href={link.href}
+                      onClick={onNavigate}
+                      className="group flex items-center gap-[8px] py-[12px] transition-colors hover:text-[#08695F]"
+                    >
+                      <Image src={link.icon} alt="" width={18} height={18} className="size-[18px] shrink-0" />
+                      <span className="flex-1 text-[14.2px] leading-[17.75px] font-medium text-[#0B2340] transition-colors group-hover:text-[#08695F]">
+                        <Lines lines={link.titleLines} />
+                      </span>
+                      <Image
+                        src={`${ASSET_BASE}/item-arrow-right.svg`}
+                        alt=""
+                        width={14}
+                        height={14}
+                        className="size-[14px] shrink-0 transition-transform group-hover:translate-x-0.5"
+                      />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
         </div>
 
-        {/* Help card, desktop */}
-        <div className="hidden min-h-[220.36px] flex-col justify-between self-stretch rounded-[14px] border border-[#e8e1da] bg-[#0e203d] p-[21px] md:flex">
-          <div className="flex flex-col items-start gap-4">
-            <span className="flex items-center rounded-full bg-white px-2.5 pt-1 pb-[5.36px] text-[11.2px] leading-[17.36px] font-bold tracking-[0.896px] text-[#ad422f] uppercase">
-              {card.badge}
-            </span>
-            <div className="flex flex-col gap-1">
-              <p className="text-[16.8px] leading-[19.32px] font-semibold tracking-[-0.17px] whitespace-nowrap text-white">
-                <Lines lines={card.titleDesktop} />
-              </p>
-              <p className="text-[13.4px] leading-[20.16px] whitespace-nowrap text-[#eaf1f8]">
-                <Lines lines={card.descriptionDesktop} />
-              </p>
-            </div>
-          </div>
-          <div className="flex flex-col gap-1 border-t border-[#fcfcff] pt-2">
-            {card.links.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                onClick={onNavigate}
-                className="flex items-center gap-2 text-xs leading-[21.7px] font-semibold text-white"
-              >
-                {link.label}
-                <Image src={`${dropdownImg}/company-arrow-white-desktop.svg`} alt="" width={15} height={15} />
-              </Link>
-            ))}
+        {/* Right promo photo card */}
+        <div className="relative flex min-h-[240px] shrink-0 items-stretch overflow-hidden rounded-[12px] bg-[linear-gradient(111deg,#021E3A_19%,#0B4A5E_100%)] lg:w-[270px] xl:w-[330px]">
+          <Image
+            src={promo.image}
+            alt={promo.alt}
+            fill
+            sizes="(min-width: 1280px) 330px, 270px"
+            className="object-cover"
+          />
+          <div className="relative z-10 flex w-full flex-col justify-end py-[20px] pr-[20px] pl-[22px]">
+            <Link
+              href={promo.ctaHref}
+              onClick={onNavigate}
+              className="group inline-flex h-[40px] w-fit items-center justify-center gap-[8px] rounded-full border border-white/82 bg-white px-[16px] py-[8.5px] text-[14px] leading-[1.5] font-semibold whitespace-nowrap text-[#1E2126] transition hover:bg-[#F4F7F9]"
+            >
+              <span>{promo.ctaLabel}</span>
+              <Image
+                src={`${ASSET_BASE}/start-here-arrow.svg`}
+                alt=""
+                width={18}
+                height={18}
+                className="size-[18px] transition-transform group-hover:translate-x-0.5"
+              />
+            </Link>
           </div>
         </div>
       </div>
-    </DropdownPanel>
+    </div>
   );
 }
