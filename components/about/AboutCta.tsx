@@ -26,7 +26,7 @@ export default function AboutCta() {
               <Image src="/images/about/cta/arrow-right-icon.svg" alt="" width={18} height={18} />
             </a>
             <a
-              href="/verified-buyer"
+              href="/become-a-verified-buyer"
               className="flex min-h-[48px] items-center justify-center rounded-full border border-[rgba(243,238,240,0.4)] bg-white px-[26px] text-[15px] leading-[18px] font-semibold text-[#1e2126]"
             >
               Become a Verified Buyer
@@ -78,7 +78,7 @@ export default function AboutCta() {
             <Image src="/images/about/cta/arrow-right-icon.svg" alt="" width={18} height={18} />
           </a>
           <a
-            href="/verified-buyer"
+            href="/become-a-verified-buyer"
             className="flex h-12 items-center justify-center rounded-full border border-white/50 px-6 text-[15px] leading-[15px] font-semibold text-white"
           >
             Become a Verified Buyer

@@ -5,12 +5,12 @@ import { ArrowRight, Network, Package, TriangleAlert } from "lucide-react";
 const ACTIONS = [
   {
     label: "Explore Partner Inquiry",
-    href: "/surplus/partner-inquiry",
+    href: "/partner-participation",
     primary: true,
   },
   {
     label: "Explore Surplus Network",
-    href: "/surplus/network",
+    href: "/solution-surplus-network",
     primary: false,
   },
 ] as const;

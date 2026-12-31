@@ -24,7 +24,7 @@ export const navItems: NavItem[] = [
 export const headerCta = { label: "Request Enterprise Demo", href: "/request-enterprise-demo" };
 
 export const utilityLinks = [
-  { label: "Help", href: "#" },
+  { label: "Help", href: "/help-center" },
   { label: "Accessibility", href: "#" },
 ];
 
@@ -115,7 +115,7 @@ export const resourcesMenu = {
     {
       label: "Readiness",
       links: [
-        { title: "Seller Readiness Checklist", description: "Nonbinding onboarding prep — not KYB approval.", href: "#" },
+        { title: "Seller Readiness Checklist", description: "Nonbinding onboarding prep — not KYB approval.", href: "/seller-readiness-guide" },
         { title: "Buyer Qualification Guide", description: "Verification vs market entitlement, explained.", href: "/buyer-qualification" },
       ],
     },
@@ -128,7 +128,7 @@ export const resourcesMenu = {
     descriptionDesktop: ["Candid answers on operating model, logistics", "and access — plus a real contact path."],
     descriptionMobile: ["Candid answers on operating model,", "logistics and access — plus a real", "contact path."],
     links: [
-      { label: "Frequently Asked Questions", href: "#" },
+      { label: "Frequently Asked Questions", href: "/frequently-asked-questions" },
       { label: "Contact Support", href: "/contact" },
     ],
   },
