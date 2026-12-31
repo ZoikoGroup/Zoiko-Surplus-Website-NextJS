@@ -112,7 +112,7 @@ export default function Footer() {
                     </span>
                     <span className="hidden md:block">{office.inline}</span>
                   </address>
-                  <Link href="#" className="flex w-fit items-center gap-1.5 text-[13.6px] leading-[21px] font-semibold text-(--f-text)">
+                  <Link href="/company-corporate-information" className="flex w-fit items-center gap-1.5 text-[13.6px] leading-[21px] font-semibold text-(--f-text)">
                     Corporate information
                     <Icon name="arrow-right" size={14} />
                   </Link>

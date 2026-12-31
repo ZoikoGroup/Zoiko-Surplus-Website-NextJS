@@ -279,7 +279,7 @@ export default function SevenStagesTabs() {
         </div>
 
         <Link
-          href="/surplus-enterprise/how-it-works"
+          href="/how-it-works"
           className="flex h-[24.8px] items-center gap-[9px] text-[16px] leading-[24.8px] font-semibold text-[#0f7a60]"
         >
           See How It Works in full

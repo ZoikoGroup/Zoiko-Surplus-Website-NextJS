@@ -24,7 +24,7 @@ export const navItems: NavItem[] = [
 export const headerCta = { label: "Request Enterprise Demo", href: "/request-enterprise-demo" };
 
 export const utilityLinks = [
-  { label: "Help", href: "#" },
+  { label: "Help", href: "/help-center" },
   { label: "Accessibility", href: "#" },
 ];
 

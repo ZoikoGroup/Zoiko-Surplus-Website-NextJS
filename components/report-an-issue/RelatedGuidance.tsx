@@ -61,7 +61,7 @@ const destinations = [
       </svg>
     ),
     linkText: "Pending →",
-    href: "/surplus-contact",
+    href: "/contact",
   },
 ];
 
@@ -122,7 +122,7 @@ const mobileDestinations = [
       </svg>
     ),
     linkText: "Pending →",
-    href: "/surplus-contact",
+    href: "/contact",
   },
 ];
 
