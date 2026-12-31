@@ -156,11 +156,11 @@ export default function ContactSupportBanner() {
 
             {/* Legal Links */}
             <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[12px] font-medium text-[#0c1e38]">
-              <Link href="/privacy" className="hover:text-[#926016] hover:underline">
+              <Link href="/privacy-notice" className="hover:text-[#926016] hover:underline">
                 Privacy Policy
               </Link>
               <span className="text-slate-300">·</span>
-              <Link href="/terms" className="hover:text-[#926016] hover:underline">
+              <Link href="/terms-of-use" className="hover:text-[#926016] hover:underline">
                 Terms of Use
               </Link>
               <span className="text-slate-300">·</span>
@@ -168,11 +168,11 @@ export default function ContactSupportBanner() {
                 Accessibility Statement
               </Link>
               <span className="text-slate-300">·</span>
-              <Link href="/trust" className="hover:text-[#926016] hover:underline">
+              <Link href="/trust-and-safety" className="hover:text-[#926016] hover:underline">
                 Security &amp; Trust
               </Link>
               <span className="text-slate-300">·</span>
-              <Link href="/legal" className="hover:text-[#926016] hover:underline">
+              <Link href="/legal-center" className="hover:text-[#926016] hover:underline">
                 Legal Notice
               </Link>
               <span className="text-slate-300">·</span>

@@ -82,7 +82,7 @@ export default function GovernedByDesign() {
                 <Image src={`${IMG}/arrow-right-icon.svg`} alt="" width={18} height={18} />
               </Link>
               <Link
-                href="/surplus-enterprise/how-it-works"
+                href="/how-it-works"
                 className="flex h-12 min-h-[48px] items-center justify-center rounded-full border border-white/55 px-6 pt-[15px] pb-4 md:h-auto md:self-stretch md:border-white/50"
               >
                 <span className={buttonText}>How It Works</span>

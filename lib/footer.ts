@@ -14,22 +14,22 @@ export const footerSections: FooterSection[] = [
       { label: "Enterprise Overview", href: "/enterprise-overview" },
       { label: "Inventory Qualification", href: "#" },
       { label: "Disposition Planning", href: "#" },
-      { label: "Recovery & Evidence", href: "#" },
+      { label: "Recovery & Evidence", href: "/recovery-guide" },
     ],
   },
   {
     title: "Surplus Exchange",
     links: [
       { label: "Exchange Overview", href: "/solution-surplus-exchange" },
-      { label: "Private Marketplaces", href: "#" },
-      { label: "Offers & Transactions", href: "#" },
+      { label: "Private Marketplaces", href: "/solution-private-marketplaces" },
+      { label: "Offers & Transactions", href: "/solution-offers-and-transactions" },
       { label: "Buyer Access", href: "/buyer-access" },
     ],
   },
   {
     title: "Surplus Network",
     links: [
-      { label: "Network Overview", href: "#" },
+      { label: "Network Overview", href: "/solution-surplus-network" },
       { label: "Join Partner Network", href: "/join-partner-network" },
       { label: "Logistics Coordination", href: "/logistics-coordination" },
       { label: "Recovery Pathways", href: "/permitted-pathways" },
@@ -56,8 +56,8 @@ export const footerSections: FooterSection[] = [
   {
     title: "Verified Buyers",
     links: [
-      { label: "Buyer Overview", href: "#" },
-      { label: "Apply as Verified Buyer", href: "#" },
+      { label: "Buyer Overview", href: "/for-verified-buyers" },
+      { label: "Apply as Verified Buyer", href: "/become-a-verified-buyer" },
       { label: "Buyer Qualification\nGuide", href: "/buyer-qualification" },
       { label: "Access Explained", href: "/access-explained" },
     ],
@@ -69,7 +69,7 @@ export const footerSections: FooterSection[] = [
       { label: "Apparel & Footwear", href: "/categories-apparel-footwear" },
       { label: "Food & Grocery", href: "#" },
       { label: "Consumer Electronics", href: "/categories-consumer-electronics" },
-      { label: "Industrial & Business\nGoods", href: "#" },
+      { label: "Industrial & Business\nGoods", href: "/industries-served" },
     ],
   },
   {
@@ -87,7 +87,7 @@ export const footerSections: FooterSection[] = [
     links: [
       { label: "Knowledge Center", href: "/knowledge-center" },
       { label: "Surplus Recovery\nGuide", href: "/recovery-guide" },
-      { label: "Seller Readiness\nChecklist", href: "#" },
+      { label: "Seller Readiness\nChecklist", href: "/seller-readiness-guide" },
       { label: "Buyer Qualification\nGuide", href: "/buyer-qualification" },
       { label: "Frequently Asked\nQuestions", href: "/frequently-asked-questions" },
     ],
@@ -114,7 +114,7 @@ export const footerSections: FooterSection[] = [
     title: "Markets & Policies",
     links: [
       { label: "Where We Operate", href: "/where-we-operate" },
-      { label: "Market Availability", href: "#" },
+      { label: "Market Availability", href: "/where-we-operate" },
       { label: "Legal Center", href: "/legal-center" },
       { label: "Privacy Notice", href: "/privacy-notice" },
       { label: "Terms of Use", href: "/terms-of-use" },

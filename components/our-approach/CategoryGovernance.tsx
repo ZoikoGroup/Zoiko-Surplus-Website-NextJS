@@ -14,7 +14,7 @@ const categories = [
   {
     title: "Apparel",
     image: "/images/Zoiko-Surplus-Our-Approach/soa8.jpg",
-    href: "/apparel-footwear",
+    href: "/categories-apparel-footwear",
     badge: null,
   },
   {
